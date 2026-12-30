@@ -1,13 +1,26 @@
-# Sample Hardhat Project
+# CertChain — Certificate Verification DApp
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
+A decentralized certificate issuance, verification, and revocation system built to reduce fraudulent certificates and replace slow manual verification in Rwanda.
 
-Try running some of the following tasks:
+## Architecture & Stack
+- **Smart Contract:** Solidity, Hardhat (`CertificateRegistry.sol`)
+- **Network:** Ethereum Sepolia Testnet
+- **Frontend:** React (Vite), ethers.js, MetaMask
 
-```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat ignition deploy ./ignition/modules/Lock.js
-```
+## Deployed Contract
+- **Contract Address:** `0x6Ef648b619fb30d20a76D6a0599036900684f46e`
+- **Explorer:** https://sepolia.etherscan.io/address/0x6Ef648b619fb30d20a76D6a0599036900684f46e
+
+## Core Functions
+- `issuer()` — returns the authorized issuer address
+- `issueCertificate(bytes32 certHash)` — issues a certificate hash (issuer only, no duplicates)
+- `verifyCertificate(bytes32 certHash)` — returns existence/validity/revocation status
+- `revokeCertificate(bytes32 certHash)` — revokes a previously issued certificate (issuer only)
+
+## Local Setup & Verification
+
+### Smart Contracts (Hardhat)
+1. Create `certchain/.env` (do **not** commit this file):
+   ```env
+   SEPOLIA_RPC_URL=your_sepolia_rpc_url
+   PRIVATE_KEY=your_metamask_test_private_key
