@@ -14,11 +14,13 @@ A decentralized certificate issuance, verification, and revocation system built 
 ## Core Functions
 - `issuer()` — returns the authorized issuer address
 - `issueCertificate(bytes32 certHash)` — issues a certificate hash (issuer only, no duplicates)
-- `verifyCertificate(bytes32 certHash)` — returns existence/validity/revocation status
+- `verifyCertificate(bytes32 certHash)` — returns existence/validity/revocation status (`VALID`, `NOT FOUND`, or `REVOKED`)
 - `revokeCertificate(bytes32 certHash)` — revokes a previously issued certificate (issuer only)
 
-### Smart Contracts (Hardhat)
-1. Create `certchain/.env` from `.env.example` (do **not** commit this file):
-   ```env
-   SEPOLIA_RPC_URL=your_sepolia_rpc_url
-   PRIVATE_KEY=your_metamask_test_private_key
+## Local Setup & Verification
+
+### 1. Smart Contracts (Hardhat)
+Create `certchain/.env` (do **not** commit this file or use a mainnet private key):
+```env
+SEPOLIA_RPC_URL=your_sepolia_rpc_url
+PRIVATE_KEY=your_metamask_test_private_key
