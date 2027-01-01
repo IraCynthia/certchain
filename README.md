@@ -17,10 +17,8 @@ A decentralized certificate issuance, verification, and revocation system built 
 - `verifyCertificate(bytes32 certHash)` — returns existence/validity/revocation status
 - `revokeCertificate(bytes32 certHash)` — revokes a previously issued certificate (issuer only)
 
-## Local Setup & Verification
-
 ### Smart Contracts (Hardhat)
-1. Create `certchain/.env` (do **not** commit this file):
+1. Create `certchain/.env` from `.env.example` (do **not** commit this file):
    ```env
    SEPOLIA_RPC_URL=your_sepolia_rpc_url
    PRIVATE_KEY=your_metamask_test_private_key
